@@ -6,13 +6,13 @@ import { SuperVoyage } from "./voyage";
 
 export class Embedding extends SuperVoyage {
   protected context: Context;
-  private nomic: NomicEmbedding | null = null;
+  private _nomic: NomicEmbedding | null = null;
 
   constructor(client: VoyageAIClient, context: Context) {
     super(client, context);
     this.context = context;
-    if (this.context.env.EMBEDDING_PROVIDER === "nomic") {
-      this.nomic = new NomicEmbedding(context);
+    if (this.context.env?.EMBEDDING_PROVIDER === "nomic") {
+      this._nomic = new NomicEmbedding(context);
     }
   }
 
@@ -29,8 +29,8 @@ export class Embedding extends SuperVoyage {
     if (texts.length === 0) {
       return [];
     }
-    if (this.nomic) {
-      return this.nomic.createEmbeddings(texts, inputType);
+    if (this._nomic) {
+      return this._nomic.createEmbeddings(texts, inputType);
     }
     const response = await this.client.embed({
       input: texts,
